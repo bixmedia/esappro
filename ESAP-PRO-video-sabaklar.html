@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1d38">
+  <meta name="description" content="ESAP PRO — Нөкис қаласындағы бухгалтерия оқыў орайы. Бухгалтерияны нөлден баслап үйрениң.">
+  <title>ESAP PRO — Бухгалтерия оқыў орайы</title>
+  <style>
+    :root{--navy:#0b1d38;--navy2:#132d50;--gold:#d6ad55;--cream:#f7f5ef;--ink:#172338;--muted:#687386;--white:#fff;--line:#e7e2d7}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{background:rgba(11,29,56,.97);color:white;position:sticky;top:0;z-index:10;box-shadow:0 4px 22px #07152a22}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em;font-size:23px}
+    .mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:21px}
+    .brand span em{color:var(--gold);font-style:normal}
+    nav{display:flex;gap:25px;font-size:14px;color:#e5eaf2}
+    nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--navy);font-weight:800;padding:12px 19px;border-radius:9px;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .hero{background:radial-gradient(circle at 80% 20%,#29466b 0,#132d50 34%,#0b1d38 75%);color:white;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:82px 0 88px}
+    .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(38px,5.5vw,66px);line-height:1.08;margin:16px 0 20px;letter-spacing:-.035em}
+    h1 span{color:var(--gold)}
+    .lead{font-size:18px;color:#d8e0eb;max-width:610px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{border:1px solid #ffffff70;color:white;padding:11px 18px;border-radius:9px;font-weight:700}
+    .hero-card{background:#ffffff0d;border:1px solid #ffffff26;border-radius:24px;padding:30px;backdrop-filter:blur(8px);box-shadow:0 25px 70px #0003}
+    .hero-icon{width:76px;height:76px;border-radius:20px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:38px;margin-bottom:18px}
+    .hero-card h2{margin:0 0 8px;font-size:24px}
+    .hero-card p{margin:0;color:#d8e0eb}
+    .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+    .stat{border-top:1px solid #ffffff30;padding-top:13px}
+    .stat b{display:block;color:var(--gold);font-size:22px}
+    .stat small{color:#d8e0eb}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head .eyebrow{color:#a77b26}
+    h2.section-title{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:10px 0;color:var(--navy)}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 8px 24px #14233b08}
+    .card-icon{width:48px;height:48px;border-radius:13px;background:#f6eedc;color:#946b1f;display:grid;place-items:center;font-size:24px;margin-bottom:15px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .features{background:#fff}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .feature{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .check{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f5ecd8;color:#946b1f;font-weight:900}
+    .feature b{display:block;color:var(--navy);margin-bottom:3px}
+    .feature span{font-size:14px;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+    .step{background:white;border-radius:15px;padding:22px;border:1px solid var(--line)}
+    .step:before{counter-increment:step;content:"0" counter(step);font-size:25px;font-weight:900;color:var(--gold)}
+    .step h3{font-size:17px;margin:8px 0;color:var(--navy)}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .cta-band{background:var(--navy);color:white;padding:48px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta-band h2{font-size:30px;line-height:1.2;margin:0 0 8px}
+    .cta-band p{margin:0;color:#d3dce8}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px}
+    .contact-panel{background:var(--navy);color:white;border-radius:18px;padding:28px}
+    .contact-panel h3{font-size:23px;margin:0 0 15px}
+    .contact-item{padding:13px 0;border-bottom:1px solid #ffffff26}
+    .contact-item:last-child{border:0}
+    .contact-item small{display:block;color:#b8c5d6}
+    .contact-item a{font-weight:700;color:var(--gold)}
+    .form-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:28px}
+    .form-panel h3{margin:0 0 6px;color:var(--navy);font-size:23px}
+    .form-panel p{margin:0 0 18px;color:var(--muted);font-size:14px}
+    label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+    input,select,textarea{width:100%;border:1px solid #d9dce2;border-radius:9px;padding:13px;font:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:90px;resize:vertical}
+    button{border:0;cursor:pointer;font:inherit;width:100%;margin-top:15px}
+    .form-note{font-size:12px!important;margin-top:12px!important}
+    footer{background:#07152a;color:#c8d1df;padding:25px 0;font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .footer-row b{color:var(--gold)}
+
+    .videos-section{background:#f0eee8}
+    .video-card{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 38px #14233b10}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#07152a}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video-info{padding:25px 28px}
+    .video-tag{display:inline-block;padding:5px 10px;border-radius:30px;background:#f6eedc;color:#946b1f;font-size:12px;font-weight:800;margin-bottom:10px}
+    .video-info h3{margin:0 0 8px;color:var(--navy);font-size:22px}
+    .video-info p{margin:0;color:var(--muted);font-size:14px}
+    .video-coming{max-width:900px;margin:16px auto 0;display:flex;align-items:center;gap:12px;padding:15px 18px;border:1px dashed #cfc5b3;border-radius:13px;color:var(--muted);font-size:14px;background:#ffffff9c}
+    .video-coming b{color:var(--navy)}
+    @media(max-width:800px){nav{display:none}.hero-grid,.contact-grid{grid-template-columns:1fr}.hero-grid{padding:58px 0}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.cta-band{padding:30px;display:block}.cta-band .btn{margin-top:20px}}
+    @media(max-width:520px){.cards,.feature-grid,.steps{grid-template-columns:1fr}.brand{font-size:19px}.hero-card{padding:23px}section{padding:58px 0}.mini-stats{gap:7px}.stat b{font-size:19px}.stat small{font-size:11px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="mark">₸</span><span>ESAP <em>PRO</em></span></a>
+    <nav><a href="#courses">Курслар</a><a href="#videos">Видео сабақлар</a><a href="#about">Биз ҳаққында</a><a href="#method">Оқыў тәртиби</a><a href="#contact">Байланыс</a></nav>
+    <a class="nav-cta" href="https://t.me/esappro" target="_blank" rel="noopener">Жазыў</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Нөкис қаласындағы бухгалтерия оқыў орайы</div>
+        <h1>Бухгалтерияны <span>нөлден</span> баслап үйрениң!</h1>
+        <p class="lead">ESAP PRO менен бухгалтерияның тийкарларын, Excel ҳәм 1C бағдарламаларын әмелий тапсырмалар арқалы өзлестириң.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://t.me/esappro" target="_blank" rel="noopener">Курсқа жазылыў</a>
+          <a class="btn-outline" href="#courses">Курсларды көриў</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-icon">▤</div>
+        <h2>ESAP PRO</h2>
+        <p>Бухгалтерия оқыў орайы</p>
+        <div class="mini-stats">
+          <div class="stat"><b>01</b><small>Нөлден баслаў</small></div>
+          <div class="stat"><b>02</b><small>Әмелий билим</small></div>
+          <div class="stat"><b>03</b><small>Кәсипке қәдәм</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Оқыў бағдарлары</div>
+        <h2 class="section-title">Қайсы билимлерди үйренесиз?</h2>
+        <p>Сабақлар қарақалпақ тилинде, түсиникли мысаллар ҳәм тапсырмалар менен өтиледи.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">▦</div><h3>Бухгалтерия тийкарлары</h3><p>Актив, пассив, дебет, кредит, кирим-шығын ҳәм бухгалтерия балансы.</p></article>
+        <article class="card"><div class="card-icon">▤</div><h3>Excel ҳәм электрон кестелер</h3><p>Формулалар, кестелер, есап-китап ҳәм күнделикли бухгалтерлик жумыслар.</p></article>
+        <article class="card"><div class="card-icon">▣</div><h3>1C бухгалтерия</h3><p>Бағдарлама интерфейси, операциялар киргизиў ҳәм есап жүргизиў тийкарлары.</p></article>
+        <article class="card"><div class="card-icon">▧</div><h3>Биринши ҳүжжетлер</h3><p>Счет-фактура, накладной, акт ҳәм касса ҳүжжетлери менен ислеў.</p></article>
+        <article class="card"><div class="card-icon">₮</div><h3>Салық ҳәм есабатлар</h3><p>Салық есабының тийкарлары ҳәм электрон есабатларға кирисиў.</p></article>
+        <article class="card"><div class="card-icon">▥</div><h3>Әмелий бухгалтерия</h3><p>Шәртли кәрхана мысалында операцияларды басынан ақырына шекем орынлаў.</p></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="videos-section" id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Онлайн сабақлар</div>
+        <h2 class="section-title">Видео сабақлар</h2>
+        <p>1C бухгалтерияны видео сабақлар арқалы өзиңизге қолайлы ўақытта үйрениң.</p>
+      </div>
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/TGwmk5bvPOE"
+            title="ESAP PRO — 1C бухгалтерия бойынша видео сабақ"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-tag">1-САБАҚ</span>
+          <h3>1C бухгалтерияны үйрениў</h3>
+          <p>Видео сабақ. Көриў ушын видеоны басыңыз. Қосымша сабақлар жүкленген сайын усы бөлимге жайластырылады.</p>
+        </div>
+      </article>
+      <div class="video-coming">
+        <span aria-hidden="true">＋</span>
+        <span><b>Тағы видео сабақлар қосылады.</b> 2 ҳәм 3-сабақлар таяр болғанда усы жерден көриўге болады.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Бизиң артықмашылығымыз</div>
+        <h2 class="section-title">Билимди әмелде қолланыўды үйренесиз</h2>
+        <p>Бизиң мақсет — тек теорияны айтып бериў емес, оқыўшыға бухгалтерлик тапсырмаларды орынлаўды үйретиў.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><div class="check">✓</div><div><b>Қарақалпақ тилинде сабақ</b><span>Қыйын түсиниклерди ана тилиңизде үйрениң.</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>Нөлден баслап түсиндириў</b><span>Басланғыш билим талап етилмейди.</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>Әмелий тапсырмалар</b><span>Ҳәр бир тема бойынша мысаллар менен ислеў.</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>Киши топарлар</b><span>Сораў бериў ҳәм жеке түсиндириўге имканият.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Оқыў тәртиби</div>
+        <h2 class="section-title">Оқыў қалай өтеди?</h2>
+        <p>Қадамма-қадам билим алып, тапсырмалар арқалы тәжирийбе топлайсыз.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Танысыў</h3><p>Мақсетлериңизди анықлап, басланғыш деңгейди белгилеймиз.</p></div>
+        <div class="step"><h3>Үйрениў</h3><p>Тема түсиндирилип, мысаллар менен беккемленеди.</p></div>
+        <div class="step"><h3>Әмелде ислеў</h3><p>Өз бетинше есап-китап ҳәм тапсырмалар орынлайсыз.</p></div>
+        <div class="step"><h3>Билимди тексериў</h3><p>Тест ҳәм жуўмақлаўшы әмелий тапсырма тапсырасыз.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div><h2>Бухгалтерияны үйрениўге таярсыз ба?</h2><p>ESAP PRO оқыў орайы менен байланысың ҳәм курс ҳаққында мағлыўмат алыңыз.</p></div>
+        <a class="btn" href="https://t.me/esappro" target="_blank" rel="noopener">Telegram арқалы жазыў</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Байланыс</div>
+        <h2 class="section-title">Биз бенен байланысың</h2>
+        <p>Курслар, сабақ кестеси ҳәм қабыллаў ҳаққында сораўларыңызды жибериң.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <h3>ESAP PRO</h3>
+          <div class="contact-item"><small>Мәнзил</small><b>Нөкис қаласы</b></div>
+          <div class="contact-item"><small>Telegram</small><a href="https://t.me/esappro" target="_blank" rel="noopener">@esappro</a></div>
+          <div class="contact-item"><small>Телефон</small><a href="tel:+998912551001">+998 91 255 10 01</a></div>
+          <div class="contact-item"><small>Оқытыў тили</small><b>Қарақалпақ тили</b></div>
+        </div>
+        <div class="form-panel">
+          <h3>Курсқа қызығасыз ба?</h3>
+          <p>Атыңызды ҳәм телефон номериңизди жазың. Хабар Telegram арқалы жибериледи.</p>
+          <form id="leadForm">
+            <label for="name">Атыңыз</label>
+            <input id="name" name="name" placeholder="Атыңызды киритиң" required>
+            <label for="phone">Телефон номериңиз</label>
+            <input id="phone" name="phone" type="tel" placeholder="+998 __ ___ __ __" required>
+            <label for="course">Қайсы курс қызықтырады?</label>
+            <select id="course" name="course">
+              <option>Бухгалтерия тийкарлары</option>
+              <option>Excel ҳәм 1C</option>
+              <option>Салық ҳәм есабатлар</option>
+              <option>Толық бухгалтерия курсы</option>
+            </select>
+            <button class="btn" type="submit">Telegram арқалы жибериў</button>
+          </form>
+          <p class="form-note">Ескертиў: форма Telegram-ды ашады ҳәм хабарды таярлайды. Жибериўди өзиңиз тастыйықлайсыз.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><b>ESAP PRO</b> — Бухгалтерия оқыў орайы</div>
+    <div>Нөкис қаласы · <a href="https://t.me/esappro">@esappro</a> · +998 91 255 10 01</div>
+    <div>© <span id="year"></span> ESAP PRO</div>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const course = document.getElementById('course').value;
+    const message = `Ассалаўма әлейкум! ESAP PRO курсына жазылмақшыман.%0AАтым: ${encodeURIComponent(name)}%0AТелефон: ${encodeURIComponent(phone)}%0AКурс: ${encodeURIComponent(course)}`;
+    window.open('https://t.me/esappro?text=' + message, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
